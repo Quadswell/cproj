@@ -63,7 +63,7 @@ jobs:
             libclang-rt-23-dev
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Verify toolchain
         run: |
