@@ -1,0 +1,79 @@
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Debian 13 / Clang 23 / GCC
+    runs-on: ubuntu-24.04
+
+    container:
+      image: debian:13
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Install base dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            bash \
+            ca-certificates \
+            cmake \
+            gcc \
+            g++ \
+            git \
+            gnupg \
+            ninja-build \
+            wget
+
+      - name: Add LLVM APT repository
+        run: |
+          install -d /etc/apt/keyrings
+
+          wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key \
+            | gpg --dearmor \
+                -o /etc/apt/keyrings/apt.llvm.org.gpg
+
+          echo "deb [signed-by=/etc/apt/keyrings/apt.llvm.org.gpg] \
+            http://apt.llvm.org/trixie/ \
+            llvm-toolchain-trixie-23 main" \
+            > /etc/apt/sources.list.d/llvm-23.list
+
+          apt-get update
+
+      - name: Install LLVM 23
+        run: |
+          apt-get install -y --no-install-recommends \
+            clang-23 \
+            clang-format-23 \
+            clang-tidy-23 \
+            libclang-rt-23-dev
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify toolchain
+        run: |
+          clang-23 --version
+          clang-format-23 --version
+          clang-tidy-23 --version
+          gcc --version
+          cmake --version
+          ninja --version
+
+      - name: Run test suite
+        run: |
+          bash tests/test-cproj.sh

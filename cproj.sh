@@ -383,6 +383,8 @@ BasedOnStyle: LLVM
 
 # Indentation
 UseTab: Always
+TabWidth: 4
+IndentWidth: 4
 
 # Braces
 BreakBeforeBraces: Attach
