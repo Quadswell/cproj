@@ -201,3 +201,10 @@ See [Releases](https://github.com/Quadswell/cproj/releases) for version history 
 ## Author
 
 Created by [Wen Mai](https://blog.quadswell.com/), author of [Structural Echoes](https://blog.quadswell.com/).
+
+## License
+
+This project is licensed under the
+[PolyForm Noncommercial License 1.0.0](LICENSE).
+
+Commercial use requires a separate license from the copyright holder.
